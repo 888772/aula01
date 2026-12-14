@@ -55,7 +55,11 @@ class ProductListPage extends StatelessWidget {
                           height: 70,
                           fit: BoxFit.cover,
                         ),
-                        trailing: Icon(Icons.arrow_forward_ios, size: 26),
+                        trailing: IconButton(
+                          icon: Icon(Icons.add_shopping_cart),
+                          onPressed: () {
+                          },
+                        ),
                       ),
                     );
                   },
