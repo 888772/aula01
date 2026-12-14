@@ -76,5 +76,23 @@ class ProductRepository {
       print('Erro de conexão: $e');
       return List.empty();
     }
-  } // alterar metodo para o http pegar no json do dummyjson
+  }
+
+  Future<Product?> findById(int id) async {
+    final Uri url = Uri.parse("https://dummyjson.com/products/$id");
+
+    try {
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> json = jsonDecode(response.body);
+        return Product.fromJson(json);
+      }
+
+      throw Exception();
+    } catch (e) {
+      print('Erro de conexão: $e');
+      return null;
+    }
+  }
 }

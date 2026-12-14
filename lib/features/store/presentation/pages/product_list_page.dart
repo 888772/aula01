@@ -1,3 +1,4 @@
+import 'package:aula01/features/store/presentation/pages/product_detail_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:aula01/features/store/presentation/bloc/product_list_bloc.dart';
@@ -8,6 +9,7 @@ import 'package:aula01/features/store/infra/data/product_repository.dart';
 
 class ProductListPage extends StatelessWidget {
   const ProductListPage({super.key});
+
 
   @override
   Widget build(BuildContext context) {
@@ -50,14 +52,20 @@ class ProductListPage extends StatelessWidget {
                           ],
                         ),
                         leading: Image.network(
-                          product.UrlImagem,
+                          product.urlThumbnail,
                           width: 70,
                           height: 70,
                           fit: BoxFit.cover,
                         ),
                         trailing: IconButton(
-                          icon: Icon(Icons.add_shopping_cart),
+                          icon: Icon(Icons.arrow_forward_ios),
                           onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (event) => ProductDetailPage(productId: product.id),
+                              ),
+                            );
                           },
                         ),
                       ),

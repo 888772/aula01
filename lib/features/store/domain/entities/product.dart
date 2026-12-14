@@ -4,7 +4,12 @@ class Product {
   final double preco;
   final String categoria;
   final double avaliacao;
-  final String UrlImagem;
+  final String urlThumbnail;
+  final String description;
+  final String garantia;
+  final String status;
+  final List<String> imagens;
+  final List<Review> reviews;
 
 
   Product({
@@ -13,7 +18,12 @@ class Product {
     required this.preco,
     required this.categoria,
     required this.avaliacao,
-    required this.UrlImagem,
+    required this.urlThumbnail,
+    required this.description,
+    required this.garantia,
+    required this.status,
+    required this.imagens,
+    required this.reviews,
   });
 
   // factory Product.fromJson(Map<String, dynamic> json){
@@ -27,7 +37,38 @@ class Product {
     preco: json['price'],
     categoria: json['category'],
     avaliacao: json['rating'],
-    UrlImagem: json['thumbnail']
-    );
+    description: json['description'],
+    garantia: json['warrantyInformation'],
+    status: json['availabilityStatus'],
+    urlThumbnail: json['thumbnail'],
+    imagens: List<String>.from(json['images'].map((image) => image.toString())),
+    reviews: (json['reviews'] as List).map((review) => Review.fromJson(review)).toList(),
+  );
 
+}
+
+class Review {
+  final int rating;
+  final String comment;
+  final String date;
+  final String reviewerName;
+  final String reviewerEmail;
+
+  Review({
+    required this.rating,
+    required this.comment,
+    required this.date,
+    required this.reviewerName,
+    required this.reviewerEmail,
+  });
+
+  factory Review.fromJson(Map<String, dynamic> json) {
+    return Review(
+      rating: json['rating'],
+      comment: json['comment'],
+      date: json['date'],
+      reviewerName: json['reviewerName'],
+      reviewerEmail: json['reviewerEmail'],
+    );
+  }
 }
