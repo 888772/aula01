@@ -69,9 +69,9 @@ class ProductRepository {
         Map<String, dynamic> json = jsonDecode(response.body);
         List<dynamic> products = json["products"];
         return products.map((e) => Product.fromJson(e)).toList();
+      }else {
+        throw Exception();
       }
-      
-      throw Exception();
     } catch (e) {
       print('Erro de conexão: $e');
       return List.empty();
@@ -87,9 +87,9 @@ class ProductRepository {
       if (response.statusCode == 200) {
         Map<String, dynamic> json = jsonDecode(response.body);
         return Product.fromJson(json);
+      } else {
+        throw Exception();
       }
-
-      throw Exception();
     } catch (e) {
       print('Erro de conexão: $e');
       return null;

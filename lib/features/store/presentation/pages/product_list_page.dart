@@ -20,7 +20,10 @@ class ProductListPage extends StatelessWidget {
           title: Text('Catalogo de Produtos', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
           backgroundColor: const Color.fromARGB(255, 101, 35, 255),
           foregroundColor: Colors.white,
-          actions: [IconButton(onPressed: () {}, icon: Icon(Icons.shopping_cart))],
+          actions: [
+            IconButton(onPressed: () {}, icon: Icon(Icons.search)),
+            IconButton(onPressed: () {}, icon: Icon(Icons.shopping_cart)),
+          ],
         ),
         body: BlocBuilder<ProductListBloc, ProductListState>(
           builder: (context, state) {

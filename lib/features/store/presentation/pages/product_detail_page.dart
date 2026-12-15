@@ -116,7 +116,34 @@ class ProductDetailPage extends StatelessWidget {
                 ]),
               );
             } else if (state is ProductDetailFailure) {
-              return Center(child: Text('Erro ao carregar detalhes do produto'));
+              return ListView(
+                shrinkWrap: true,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                children: [
+                  Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Icon(Icons.error, color: Colors.red, size: 48),
+                        SizedBox(height: 16.0),
+                        Text('Erro ao carregar detalhes do produto'),
+                        IconButton(
+                          icon: Icon(Icons.refresh),
+                          onPressed: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ProductDetailPage(productId: productId),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
             } else {
               return Container();
             }
