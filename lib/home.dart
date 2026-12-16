@@ -25,6 +25,14 @@ class MyHomePage extends StatelessWidget {
                 elevation: 0.5,
                 color: const Color.fromARGB(255, 101, 35, 255),
                 child: ListTile(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ConversaListPage(),
+                      ),
+                    );
+                  },
                   title: Text('Chat', style: TextStyle(color: Colors.white)),
                   trailing: IconButton(
                     icon: Icon(
@@ -47,6 +55,11 @@ class MyHomePage extends StatelessWidget {
                 color: const Color.fromARGB(255, 101, 35, 255),
                 child: ListTile(
                   title: Text('Store', style: TextStyle(color: Colors.white)),
+                  onTap:() {
+                    Navigator.push(context,
+                      MaterialPageRoute(builder: (context) => ProductListPage())
+                      );
+                  },
                   trailing: IconButton(
                     icon: Icon(
                       Icons.arrow_forward,
@@ -65,6 +78,11 @@ class MyHomePage extends StatelessWidget {
                 color: const Color.fromARGB(255, 101, 35, 255),
                 child: ListTile(
                   title: Text('Posts', style: TextStyle(color: Colors.white)),
+                  onTap:() {
+                    Navigator.push(context,
+                      MaterialPageRoute(builder: (context) => PostListPage())
+                      );
+                  },
                   trailing: IconButton(
                     icon: Icon(
                       Icons.arrow_forward,

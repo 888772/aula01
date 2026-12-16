@@ -8,8 +8,10 @@ import 'package:aula01/features/store/domain/entities/product.dart';
 import 'package:aula01/features/store/infra/data/product_repository.dart';
 
 class ProductListPage extends StatelessWidget {
-  const ProductListPage({super.key});
 
+  final TextEditingController searchController = TextEditingController();
+
+  ProductListPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +23,9 @@ class ProductListPage extends StatelessWidget {
           backgroundColor: const Color.fromARGB(255, 101, 35, 255),
           foregroundColor: Colors.white,
           actions: [
-            IconButton(onPressed: () {}, icon: Icon(Icons.search)),
-            IconButton(onPressed: () {}, icon: Icon(Icons.shopping_cart)),
+            IconButton(onPressed: () {
+              // Handle shopping cart icon press
+            }, icon: Icon(Icons.shopping_cart)),
           ],
         ),
         body: BlocBuilder<ProductListBloc, ProductListState>(
@@ -32,48 +35,98 @@ class ProductListPage extends StatelessWidget {
                 onRefresh: () async {
                   context.read<ProductListBloc>().add(ProductListInitialize());
                 },
-                child: ListView.builder(
-                  itemCount: state.products.length,
-                  itemBuilder: (BuildContext context, int i) {
-                    Product product = state.products[i];
-                    return Card(
-                      child: ListTile(
-                        title: Text(product.nome),
-                        subtitle: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(product.categoria),
-                            Row(
-                              spacing: 10,
-                              children: [
-                                Text('R\$ ${product.preco}', style: TextStyle(fontWeight: FontWeight.bold, color: const Color.fromARGB(255, 93, 0, 255), fontSize: 20)),
-                                Icon(Icons.star, color: Colors.yellow),
-                                Text('${product.avaliacao}'),
-                              ],
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: SearchBar(
+                        autoFocus: false,
+                        hintText: "Pesquisar produtos",
+                        controller: searchController,
+                        trailing: [
+                          searchController.text.isEmpty
+                              ? IconButton(
+                                  icon: Icon(Icons.search),
+                                  onPressed: () {
+                                    context.read<ProductListBloc>().add(ProductListSearch(query: searchController.text));
+                                  },
+                                )
+                              : IconButton(
+                                  icon: Icon(Icons.clear),
+                                  onPressed: () {
+                                    searchController.clear();
+                                    context.read<ProductListBloc>().add(ProductListInitialize());
+                                  },
+                                ),
+                        ],
+                        onSubmitted: (query) {
+                          context.read<ProductListBloc>().add(
+                            ProductListSearch(query: query),
+                          );
+                        },
+                        shape: WidgetStatePropertyAll(
+                          RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        )
+                      ),
+                    ),
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: state.products.length,
+                        itemBuilder: (BuildContext context, int i) {
+                          Product product = state.products[i];
+                          return Card(
+                            child: ListTile(
+                              title: Text(product.nome),
+                              subtitle: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(product.categoria),
+                                  Row(
+                                    spacing: 10,
+                                    children: [
+                                      Text('R\$ ${product.preco}', style: TextStyle(fontWeight: FontWeight.bold, color: const Color.fromARGB(255, 93, 0, 255), fontSize: 20)),
+                                      Icon(Icons.star, color: Colors.yellow),
+                                      Text('${product.avaliacao}'),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              leading: Image.network(
+                                product.urlThumbnail,
+                                width: 70,
+                                height: 70,
+                                fit: BoxFit.cover,
+                              ),
+                              trailing: IconButton(
+                                icon: Icon(Icons.arrow_forward_ios),
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (event) => ProductDetailPage(productId: product.id),
+                                    ),
+                                  );
+                                },
+                              ),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                             ),
-                          ],
-                        ),
-                        leading: Image.network(
-                          product.urlThumbnail,
-                          width: 70,
-                          height: 70,
+                          );
+                        },
+                      ),
+                    ),
+                    Center(
+                      child:
+                         Image.network(
+                          'https://i.imgur.com/f43UfQQ.png',
+                          width: 320,
+                          height: 150,
                           fit: BoxFit.cover,
                         ),
-                        trailing: IconButton(
-                          icon: Icon(Icons.arrow_forward_ios),
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (event) => ProductDetailPage(productId: product.id),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                    );
-                  },
+                    ),
+                  ],
                 ),
               );
             }
@@ -84,6 +137,51 @@ class ProductListPage extends StatelessWidget {
                 mainAxisSize: MainAxisSize.max,
                 children: [
                   Icon(Icons.cloud_off_rounded),
+                  Center(child: Text(state.msg))
+                ],
+              );
+            }
+
+            if (state is ProductListEmpty) {
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: SearchBar(
+                        autoFocus: false,
+                        hintText: "Pesquisar produtos",
+                        controller: searchController,
+                        trailing: [
+                          searchController.text.isEmpty
+                              ? IconButton(
+                                  icon: Icon(Icons.search),
+                                  onPressed: () {
+                                    context.read<ProductListBloc>().add(ProductListSearch(query: searchController.text));
+                                  },
+                                )
+                              : IconButton(
+                                  icon: Icon(Icons.clear),
+                                  onPressed: () {
+                                    searchController.clear();
+                                    context.read<ProductListBloc>().add(ProductListInitialize());
+                                  },
+                                ),
+                        ],
+                        onSubmitted: (query) {
+                          context.read<ProductListBloc>().add(
+                            ProductListSearch(query: query),
+                          );
+                        },
+                        shape: WidgetStatePropertyAll(
+                          RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        )
+                      ),
+                    ),
+                  Icon(Icons.search_off_rounded),
                   Center(child: Text(state.msg))
                 ],
               );

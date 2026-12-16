@@ -9,13 +9,22 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   
   ProductListBloc() : super(ProductListLoading()) {
     on<ProductListInitialize>((event, emit) async {
-      await Future.delayed(Duration(seconds: 3));
+      // await Future.delayed(Duration(seconds: 0));
       List<Product> dados = await productRepo.all();
       if (dados.isNotEmpty) {
         emit(ProductListSuccess(products: dados));
       } else {
         emit(ProductListFailure(msg: "Sem dados"));
       }
+    });
+    on<ProductListSearch>((event, emit) async {
+      emit(ProductListLoading());
+      final products = await productRepo.search(event.query);
+      if (products.isEmpty) {
+        emit(ProductListEmpty(msg: "Nenhum produto encontrado"));
+        return;
+      }
+      emit(ProductListSuccess(products: products));
     });
 
     add(ProductListInitialize());

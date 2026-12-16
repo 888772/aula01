@@ -18,3 +18,9 @@ class ProductListFailure extends ProductListState {
   });
 }
 
+class ProductListEmpty extends ProductListState {
+  final String msg;
+  ProductListEmpty({
+    required this.msg,
+  });
+}

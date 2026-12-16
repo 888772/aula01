@@ -33,6 +33,7 @@ class ProductDetailPage extends StatelessWidget {
                     width: 150,
                     height: 150,
                     fit: BoxFit.cover,
+                    
                   ),
                   SizedBox(height: 16.0),
                   Text(

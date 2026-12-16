@@ -95,4 +95,23 @@ class ProductRepository {
       return null;
     }
   }
+
+  Future<List<Product>> search(String query) async {
+    final Uri url = Uri.parse("https://dummyjson.com/products/search?q=$query");
+
+    try {
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> json = jsonDecode(response.body);
+        List<dynamic> products = json["products"];
+        return products.map((e) => Product.fromJson(e)).toList();
+      } else {
+        throw Exception();
+      }
+    } catch (e) {
+      print('Erro de conexão: $e');
+      return List.empty();
+    }
+  }
 }
