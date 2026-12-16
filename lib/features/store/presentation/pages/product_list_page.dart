@@ -144,47 +144,48 @@ class ProductListPage extends StatelessWidget {
 
             if (state is ProductListEmpty) {
               return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: SearchBar(
-                        autoFocus: false,
-                        hintText: "Pesquisar produtos",
-                        controller: searchController,
-                        trailing: [
-                          searchController.text.isEmpty
-                              ? IconButton(
-                                  icon: Icon(Icons.search),
-                                  onPressed: () {
-                                    context.read<ProductListBloc>().add(ProductListSearch(query: searchController.text));
-                                  },
-                                )
-                              : IconButton(
-                                  icon: Icon(Icons.clear),
-                                  onPressed: () {
-                                    searchController.clear();
-                                    context.read<ProductListBloc>().add(ProductListInitialize());
-                                  },
-                                ),
-                        ],
-                        onSubmitted: (query) {
-                          context.read<ProductListBloc>().add(
-                            ProductListSearch(query: query),
-                          );
-                        },
-                        shape: WidgetStatePropertyAll(
-                          RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        )
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: SearchBar(
+                          autoFocus: true,
+                          hintText: "Pesquisar produtos",
+                          controller: searchController,
+                          trailing: [
+                            searchController.text.isEmpty
+                                ? IconButton(
+                                    icon: Icon(Icons.search),
+                                    onPressed: () {
+                                      context.read<ProductListBloc>().add(ProductListSearch(query: searchController.text));
+                                    },
+                                  )
+                                : IconButton(
+                                    icon: Icon(Icons.clear),
+                                    onPressed: () {
+                                      searchController.clear();
+                                      context.read<ProductListBloc>().add(ProductListInitialize());
+                                    },
+                                  ),
+                          ],
+                          onSubmitted: (query) {
+                            context.read<ProductListBloc>().add(
+                              ProductListSearch(query: query),
+                            );
+                          },
+                          shape: WidgetStatePropertyAll(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          )
+                        ),
                       ),
-                    ),
-                  Icon(Icons.search_off_rounded),
-                  Center(child: Text(state.msg))
-                ],
-              );
+                    SizedBox(height: 50),
+                    Icon(Icons.search_off_rounded),
+                    Center(child: Text(state.msg))
+                  ],
+                );
             }
 
             if (state is ProductListLoading) {
